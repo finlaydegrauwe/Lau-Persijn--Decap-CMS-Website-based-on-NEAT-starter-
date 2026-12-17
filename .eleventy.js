@@ -44,7 +44,7 @@ module.exports = function (eleventyConfig) {
       }
 
       groupedEvents[date.startOf("day") >= today ? "upcoming" : "past"].push({
-        ...event,
+        data: event.data,
         eventDate: date,
       });
     }

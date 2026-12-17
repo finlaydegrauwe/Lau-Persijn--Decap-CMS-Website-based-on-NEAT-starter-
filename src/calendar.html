@@ -10,14 +10,16 @@ path: calendar
         <ul>
             {% for event in collections.upcomingEvents %}
             <li class="mb-4">
-                <time datetime="{{ event.eventDate.toISODate() }}">{{ event.data.date | readableDate }}</time>
-                — {{ event.data.location }}:
+                <p>
                 {% if event.data.link %}
-                <a href="{{ event.data.link }}">{{ event.data.title }}</a>
+                <strong><a href="{{ event.data.link }}">{{ event.data.title }}</a></strong>
                 {% else %}
                 {{ event.data.title }}
                 {% endif %}
-                — {{ event.data.description }}
+                </p>
+                <time datetime="{{ event.eventDate.toISODate() }}">{{ event.data.date | readableDate }}</time>
+                — {{ event.data.location }}
+                <div class="mt-2 space-y-4">{{ event.data.description | markdownify | safe }}</div>
             </li>
             {% endfor %}
         </ul>
@@ -28,14 +30,16 @@ path: calendar
         <ul>
             {% for event in collections.pastEvents %}
             <li class="mb-4">
-                <time datetime="{{ event.eventDate.toISODate() }}">{{ event.data.date | readableDate }}</time>
-                — {{ event.data.location }}:
+                <p>
                 {% if event.data.link %}
-                <a href="{{ event.data.link }}">{{ event.data.title }}</a>
+                <strong><a href="{{ event.data.link }}">{{ event.data.title }}</a></strong>
                 {% else %}
                 {{ event.data.title }}
                 {% endif %}
-                — {{ event.data.description }}
+                </p>
+                <time datetime="{{ event.eventDate.toISODate() }}">{{ event.data.date | readableDate }}</time>
+                — {{ event.data.location }}
+                <div class="mt-2 space-y-4">{{ event.data.description | markdownify | safe }}</div>
             </li>
             {% endfor %}
         </ul>

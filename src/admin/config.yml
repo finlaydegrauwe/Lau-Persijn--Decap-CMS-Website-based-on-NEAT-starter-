@@ -132,5 +132,6 @@ collections:
           - { label: Name, name: name, widget: string }
           - { label: Background Color, name: bgcolor, widget: color }
           - { label: Font Color, name: fontcolor, widget: color }
+          - { label: Link Hover Color, name: linkcolor, widget: color }
           - { label: Author, name: author, widget: string }
           - { label: Website author URL, name: url, widget: string }

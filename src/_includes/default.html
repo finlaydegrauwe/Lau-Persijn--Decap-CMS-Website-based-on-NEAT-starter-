@@ -20,11 +20,20 @@
     :root {
       --bg-color: {{ settings.bgcolor | default('#ffffff') }};
       --text-color: {{ settings.fontcolor | default('#000000') }};
+      --linkhover-color: {{ settings.linkcolor | default('#000000') }};
     }
 
     body {
       background-color: var(--bg-color);
       color: var(--text-color);
+    }
+
+    a:not(nav) {
+      font-weight: bold;
+    }
+
+    a:hover:not(nav) {
+      color: var(--linkhover-color);
     }
   </style>
   </head>

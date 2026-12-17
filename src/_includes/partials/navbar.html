@@ -2,7 +2,7 @@
     <nav class="flex flex-col lg:flex-row items-center justify-center lg:justify-between flex-wrap ">
         <!--Logo etc-->
         <div class="flex grow items-center">
-            <a href="/">
+            <a style="font-weight: normal;" href="/">
                 {{settings.name}}</a>
         </div>
 
@@ -19,7 +19,7 @@
                         <ul class="flex lg:flex-row">
                             {% for child in item.children %}
                             <li class="flex-grow">
-                                <a class="text-ml inline-block no-underline lowercase text-gray-600 mx-3"
+                                <a style="font-weight: normal;" class="text-ml inline-block no-underline lowercase text-gray-600 mx-3"
                                     href="{{ child.url }}"
                                     {% if child.target == "_blank" %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ child.text }}</a>
                             </li>
@@ -28,7 +28,7 @@
                         <summary class="text-ml inline-block no-underline lowercase cursor-pointer">{{ item.text }}</summary>
                     </details>
                     {% else %}
-                    <a class="text-ml inline-block no-underline lowercase"
+                    <a style="font-weight: normal;" class="text-ml inline-block no-underline lowercase"
                         href="{{ item.url }}"
                         {% if item.target == "_blank" %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.text }}</a>
                     {% endif %}
